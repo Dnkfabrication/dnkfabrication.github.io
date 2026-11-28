@@ -1,8 +1,21 @@
 {
- "generated": "2026-11-25 10:15",
+ "generated": "2026-11-28 13:00",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 79,
+ "count": 80,
  "rows": [
+  {
+   "file": "DNK-RACK-GUSSET_HRC-0.250-TREAD_26.75x96.5_QTY32_20261127",
+   "ext": ".lxds",
+   "named": true,
+   "customer": "DNK",
+   "part": "RACK GUSSET",
+   "material": "1/4\" HRC (0.250) TREAD",
+   "size": "26.75x96.5",
+   "qty": "32",
+   "mtime": 1795891680,
+   "landed": "Sat 11/28 12:48p",
+   "desc": "DNK – RACK GUSSET – 1/4\" HRC (0.250) TREAD – 26.75x96.5 – qty 32 – landed Sat 11/28 12:48p"
+  },
   {
    "file": "GARZA-FRAME-ENDCAP_HRC-0.120_3x4.243_QTY2_20261125",
    "ext": ".dxf",
