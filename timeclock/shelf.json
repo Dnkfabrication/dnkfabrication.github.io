@@ -1,8 +1,21 @@
 {
- "generated": "2026-11-28 13:00",
+ "generated": "2026-11-30 16:30",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 80,
+ "count": 81,
  "rows": [
+  {
+   "file": "STROUDS-SS-2of2_SS-0.250_48x48_QTY1_20261130_1-4IN",
+   "ext": ".lxds",
+   "named": true,
+   "customer": "STROUDS",
+   "part": "SS 2of2",
+   "material": "0.250 stainless",
+   "size": "48x48",
+   "qty": "1",
+   "mtime": 1796077494,
+   "landed": "Mon 11/30 4:24p",
+   "desc": "STROUDS – SS 2of2 – 0.250 stainless – 48x48 – qty 1 – landed Mon 11/30 4:24p"
+  },
   {
    "file": "DNK-RACK-GUSSET_HRC-0.250-TREAD_26.75x96.5_QTY32_20261127",
    "ext": ".lxds",
