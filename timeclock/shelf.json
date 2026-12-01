@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-01 06:00",
+ "generated": "2026-12-01 14:00",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 83,
+ "count": 84,
  "rows": [
+  {
+   "file": "XCIZONING-POC12-BLADE-ETCHTEST_CRC-0.0276-GALV_11.71x11.67_QTY1_20261201_ETCH",
+   "ext": ".dxf",
+   "named": true,
+   "customer": "XCIZONING",
+   "part": "POC12 BLADE ETCHTEST",
+   "material": "24 ga galv (0.0276)",
+   "size": "11.71x11.67",
+   "qty": "1",
+   "mtime": 1796154286,
+   "landed": "Tue 12/1 1:44p",
+   "desc": "XCIZONING – POC12 BLADE ETCHTEST – 24 ga galv (0.0276) – 11.71x11.67 – qty 1 – landed Tue 12/1 1:44p"
+  },
   {
    "file": "STROUDS-SS-RECUT-BAR_1-4IN_SS-0.250_1.5x9.875_QTY1_20261130",
    "ext": ".dxf",
