@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Beth's Money</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Money">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23E8A93E'/%3E%3Cpath d='M58 52h52l34 34-48 48-38-38z' fill='%23FFF8EC'/%3E%3Ccircle cx='76' cy='72' r='8' fill='%23E8A93E'/%3E%3Cpath d='M104 98l-22 22' stroke='%23E8A93E' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #FBF3E7;
+    --surface: #FFFFFF;
+    --surface-2: #F3E7D3;
+    --text: #3A2E22;
+    --text-muted: #8A7A66;
+    --accent: #E8A93E;
+    --accent-text: #3A2408;
+    --border: #E4D5BC;
+    --income: #4C7A4C;
+    --expense: #B5533C;
+    --danger: #C0392B;
+    --shadow: rgba(58,46,34,0.14);
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #221A12;
+      --surface: #2E2416;
+      --surface-2: #3A2E1C;
+      --text: #F2E6D3;
+      --text-muted: #B8A688;
+      --accent: #E8A93E;
+      --accent-text: #241B0A;
+      --border: #4A3B26;
+      --income: #86C186;
+      --expense: #E08868;
+      --danger: #E57368;
+      --shadow: rgba(0,0,0,0.45);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #221A12;
+    --surface: #2E2416;
+    --surface-2: #3A2E1C;
+    --text: #F2E6D3;
+    --text-muted: #B8A688;
+    --accent: #E8A93E;
+    --accent-text: #241B0A;
+    --border: #4A3B26;
+    --income: #86C186;
+    --expense: #E08868;
+    --danger: #E57368;
+    --shadow: rgba(0,0,0,0.45);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    background: var(--bg);
+    padding: 18px 0 10px;
+    z-index: 5;
+  }
+  header .back { border: none; background: transparent; color: var(--text-muted); font-size: 16px; font-weight: 700; padding: 2px 0 6px; cursor: pointer; display: block; }
+  h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+  .date-sub { margin-top: 2px; color: var(--text-muted); font-size: 14px; }
+  .status { font-size: 12px; color: var(--text-muted); margin: 2px 0 10px; min-height: 16px; }
+  .status.bad { color: var(--danger); font-weight: 700; }
+  .note-line { font-size: 13px; color: var(--income); margin: 0 0 10px; }
+
+  .tiles { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 8px; }
+  .tile {
+    display: block; width: 100%; text-align: left; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); border-radius: 20px; padding: 28px 20px; min-height: 130px;
+    box-shadow: 0 2px 10px var(--shadow); cursor: pointer; font-family: inherit;
+  }
+  .tile .t-title { font-size: 26px; font-weight: 800; }
+  .tile .t-sub { margin-top: 8px; font-size: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tile:active { transform: scale(0.98); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px var(--shadow);
+  }
+  .segmented { display: flex; background: var(--surface-2); border-radius: 999px; padding: 3px; gap: 3px; margin-bottom: 12px; }
+  .segmented button {
+    flex: 1; border: none; background: transparent; color: var(--text-muted);
+    font-size: 14px; font-weight: 600; padding: 8px 6px; border-radius: 999px; cursor: pointer;
+  }
+  .segmented button.active { background: var(--accent); color: var(--accent-text); }
+
+  .totals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { text-align: center; }
+  .stat .label { font-size: 12px; color: var(--text-muted); letter-spacing: 0.02em; }
+  .stat .value { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .net-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+  }
+  .net-row .label { font-size: 14px; color: var(--text-muted); }
+  .net-row .value { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  #statNet { font-size: 20px; }
+
+  .btn-primary {
+    width: 100%; border: none; border-radius: 16px; background: var(--accent); color: var(--accent-text);
+    font-size: 19px; font-weight: 800; padding: 20px 12px; cursor: pointer; margin-bottom: 14px;
+    transition: transform 120ms ease, filter 120ms ease;
+  }
+  .btn-primary.is-flashing { transform: scale(0.97); filter: brightness(1.12); }
+  .btn-secondary {
+    width: 100%; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text);
+    font-size: 16px; font-weight: 700; padding: 14px 12px; cursor: pointer; margin-bottom: 14px;
+  }
+
+  .price-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .price-row .label { font-size: 14px; color: var(--text-muted); }
+  .price-field { display: flex; align-items: center; gap: 4px; background: var(--surface-2); border-radius: 10px; padding: 6px 10px; }
+  .price-field span { color: var(--text-muted); font-size: 15px; }
+  .price-field input {
+    width: 64px; border: none; background: transparent; color: var(--text);
+    font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .price-field input:focus { outline: none; }
+  .price-help { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+  .field input, .field textarea {
+    width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 10px; padding: 12px 10px; font-size: 16px; font-family: inherit;
+  }
+  .field textarea { min-height: 64px; resize: vertical; }
+  .field input:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .row2 { display: flex; gap: 10px; }
+  .row2 .field { flex: 1; min-width: 0; }
+  .sheet-actions { display: flex; gap: 8px; margin-top: 4px; }
+  .sheet-actions button { flex: 1; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .sheet-save { border: none; background: var(--accent); color: var(--accent-text); }
+  .sheet-save:disabled { opacity: 0.6; }
+  .sheet-cancel { border: 1px solid var(--border); background: transparent; color: var(--text); }
+  .sheet-extra { display: flex; gap: 8px; margin-top: 10px; }
+  .sheet-extra button { flex: 1; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  .sheet-extra .confirming { color: var(--danger); border-color: var(--danger); }
+  .field-error { color: var(--danger); font-size: 13px; margin: 0 0 8px; }
+
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 20;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: max(12px, env(safe-area-inset-top, 0px)) 12px 24px;
+  }
+  .overlay .card { max-width: 480px; margin: 0 auto; }
+  .sheet-title { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+
+  .photo-box {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    width: 100%; aspect-ratio: 4 / 3; max-height: 60vh;
+    background: var(--surface-2); border: 2px dashed var(--border); border-radius: 14px;
+    color: var(--text-muted); font-weight: 700; font-size: 15px; text-align: center;
+    overflow: hidden; cursor: pointer; margin-bottom: 12px;
+  }
+  .photo-box.has { border-style: solid; }
+  .photo-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo-box input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+  .photo-box .hint { position: relative; z-index: 1; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.5); color: #fff; font-size: 13px; }
+  .photo-box.has .hint { position: absolute; bottom: 8px; right: 8px; }
+
+  .list { display: block; }
+  .item {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 10px; margin-bottom: 10px; box-shadow: 0 2px 10px var(--shadow);
+    color: var(--text); font-family: inherit; cursor: pointer;
+  }
+  .thumb {
+    width: 64px; height: 64px; flex: none; border-radius: 12px; background: var(--surface-2);
+    overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--text-muted);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .it-main { flex: 1; min-width: 0; }
+  .it-name { font-size: 16px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .it-line { font-size: 13px; color: var(--text-muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .chip {
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: var(--surface-2); color: var(--text-muted); margin-top: 4px;
+  }
+  .profit { font-weight: 700; }
+  .amount-income { color: var(--income); }
+  .amount-expense { color: var(--expense); }
+  .empty-state { text-align: center; color: var(--text-muted); font-size: 14px; padding: 22px 8px; }
+
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin: 18px 0 8px; }
+  .history-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .history-row:last-child { border-bottom: none; }
+  .hr-main { flex: 1; min-width: 0; }
+  .hr-top { display: flex; gap: 8px; align-items: baseline; }
+  .hr-date { font-size: 13px; color: var(--text-muted); }
+  .hr-type { font-size: 14px; font-weight: 700; }
+  .hr-note { font-size: 13px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hr-amount { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hr-delete { border: none; background: transparent; color: var(--text-muted); font-size: 12px; padding: 6px 4px; cursor: pointer; white-space: nowrap; }
+  .hr-delete.confirming { color: var(--danger); font-weight: 700; }
+
+  .footer-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .btn-copy {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .btn-copy.copied { color: var(--income); border-color: var(--income); }
+  .email-link {
+    display: block; text-align: center; padding: 13px; border-radius: 12px; color: var(--text);
+    background: var(--surface-2); font-weight: 700; font-size: 15px; text-decoration: none;
+  }
+
+  @media (min-width: 700px) {
+    .wrap[data-view="home"] { max-width: 760px; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 900px) {
+    .wrap[data-view="flips"] { max-width: 900px; }
+    .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .item { flex-direction: column; align-items: stretch; margin-bottom: 0; padding: 12px; }
+    .thumb { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+    .it-name { white-space: normal; }
+    #viewFlips .footer-actions { flex-direction: row; }
+    #viewFlips .footer-actions > * { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap" data-view="home">
+  <header>
+    <button type="button" class="back" id="backBtn" hidden>&lsaquo; Home</button>
+    <h1 id="pageTitle">Beth's Money</h1>
+    <div class="date-sub" id="todayLabel"></div>
+  </header>
+
+  <div class="card" id="authCard" hidden>
+    <div class="field">
+      <label for="passInput">Enter passcode</label>
+      <input id="passInput" type="password" autocomplete="current-password" placeholder="Passcode">
+    </div>
+    <div class="field-error" id="authError" hidden></div>
+    <div class="sheet-actions"><button type="button" class="sheet-save" id="passBtn">Unlock</button></div>
+  </div>
+
+  <div class="status" id="statusLine" hidden></div>
+
+  <div id="viewHome" hidden>
+    <div class="tiles">
+      <button type="button" class="tile" id="tileFlips"><div class="t-title">Buy &amp; Sell</div><div class="t-sub" id="tileFlipsSub"></div></button>
+      <button type="button" class="tile" id="tileEggs"><div class="t-title">Eggs</div><div class="t-sub" id="tileEggsSub"></div></button>
+    </div>
+  </div>
+
+  <div id="viewFlips" hidden>
+    <div class="card">
+      <div class="segmented" id="fRange">
+        <button type="button" data-range="month" class="active">This month</button>
+        <button type="button" data-range="all">All time</button>
+      </div>
+      <div class="totals-grid">
+        <div class="stat"><div class="label">Spent</div><div class="value" id="statSpent">$0.00</div></div>
+        <div class="stat"><div class="label">Sold</div><div class="value" id="statSold">$0.00</div></div>
+        <div class="stat"><div class="label">Profit</div><div class="value" id="statProfit">$0.00</div></div>
+      </div>
+      <div class="net-row">
+        <div class="label">On hand</div>
+        <div class="value" id="statHand">0 items</div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-primary" id="addBtn">Add item</button>
+
+    <div class="segmented" id="filterToggle">
+      <button type="button" data-filter="all" class="active">All</button>
+      <button type="button" data-filter="sale">For sale</button>
+      <button type="button" data-filter="sold">Sold</button>
+    </div>
+    <div class="list" id="itemList"></div>
+
+    <div class="footer-actions">
+      <button type="button" class="btn-copy" id="fCopyBtn">Copy summary</button>
+      <a class="email-link" id="fEmailLink" href="#">Email summary</a>
+    </div>
+  </div>
+
+  <div id="viewEggs" hidden>
+    <div class="note-line" id="importNote" hidden></div>
+    <div class="card">
+      <div class="segmented" id="eRange">
+        <button type="button" data-range="month" class="active">This month</button>
+        <button type="button" data-range="all">All time</button>
+      </div>
+      <div class="totals-grid">
+        <div class="stat"><div class="label">Dozens sold</div><div class="value" id="statDozens">0</div></div>
+        <div class="stat"><div class="label">Egg income</div><div class="value" id="statIncome">$0.00</div></div>
+        <div class="stat"><div class="label">Expenses</div><div class="value" id="statExpenses">$0.00</div></div>
+      </div>
+      <div class="net-row">
+        <div class="label">Net</div>
+        <div class="value" id="statNet">$0.00</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="price-row">
+        <div class="label">Price per dozen</div>
+        <div class="price-field"><span>$</span><input id="priceInput" type="number" inputmode="decimal" step="0.01" min="0" value="5.00"></div>
+      </div>
+      <div class="price-help">Applies to sales from now on.</div>
+    </div>
+
+    <button type="button" class="btn-primary" id="soldBtn">Sold 1 dozen</button>
+    <button type="button" class="btn-secondary" id="addExpenseBtn">Add expense</button>
+
+    <div class="card" id="expenseSheet" hidden>
+      <div class="field"><label for="expenseAmount">Amount ($)</label><input id="expenseAmount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00"></div>
+      <div class="field"><label for="expenseNote">What for</label><input id="expenseNote" type="text" placeholder="Feed, boxes, gas..."></div>
+      <div class="field-error" id="expenseError" hidden>Enter an amount more than $0.</div>
+      <div class="sheet-actions">
+        <button type="button" class="sheet-cancel" id="expenseCancel">Cancel</button>
+        <button type="button" class="sheet-save" id="expenseSave">Save</button>
+      </div>
+    </div>
+
+    <h2>History</h2>
+    <div class="card"><div id="historyList"></div></div>
+
+    <div class="footer-actions">
+      <button type="button" class="btn-copy" id="eCopyBtn">Copy summary</button>
+      <a class="email-link" id="eEmailLink" href="#">Email summary</a>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="card" id="sheet">
+    <h3 class="sheet-title" id="sheetTitle">Add item</h3>
+    <label class="photo-box" id="photoBox">
+      <img id="photoPrev" alt="" hidden>
+      <span class="hint" id="photoHint">Tap to add a photo</span>
+      <input type="file" id="photoInput" accept="image/*">
+    </label>
+    <div class="field"><label for="fName">Item name</label><input id="fName" type="text" placeholder="What is it?" autocomplete="off"></div>
+    <div class="row2">
+      <div class="field"><label for="fBuy">Purchase price ($)</label><input id="fBuy" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00"></div>
+      <div class="field"><label for="fBoughtOn">Date bought</label><input id="fBoughtOn" type="date"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="fSell">Sale price ($, optional)</label><input id="fSell" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00"></div>
+      <div class="field" id="soldOnField" hidden><label for="fSoldOn">Date sold</label><input id="fSoldOn" type="date"></div>
+    </div>
+    <div class="field"><label for="fNote">Note (optional)</label><textarea id="fNote" placeholder="Where from, condition, listing price..."></textarea></div>
+    <div class="field-error" id="sheetError" hidden></div>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-cancel" id="sheetCancel">Cancel</button>
+      <button type="button" class="sheet-save" id="sheetSave">Save</button>
+    </div>
+    <div class="sheet-extra" id="sheetExtra" hidden>
+      <button type="button" id="markSoldBtn">Mark sold</button>
+      <button type="button" id="deleteBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://beth-flips.dylan-5bd.workers.dev";
+  var K_PASS = "bethFlips.pass", K_ITEMS = "bethFlips.items.v1";
+  var K_EGGS = "bethMoney.eggs.v1", K_SETTINGS = "bethMoney.settings.v1";
+  var K_OLD_EGGS = "eggMoney.v1", K_IMPORTED = "bethMoney.eggsImported";
+  var RECENT_MS = 2 * 60 * 1000;
+  var ID_RE = /^[a-z0-9-]{4,40}$/;
+
+  var pass = "";
+  var items = [], eggs = [], settings = {};
+  var recent = {};     // flips: id -> {t, item|null}
+  var recentEggs = {}; // eggs:  id -> {t, item|null}
+  var priceOverride = null; // {t, v}
+  var fRange = "month", eRange = "month", filter = "all";
+  var editingId = null, pendingFile = null, pendingPrevUrl = null, saving = false;
+  var deleteArmed = false, deleteTimer = null, statusTimer = null;
+  var fetchingItems = false, fetchingEggs = false, importing = false;
+  var pendingEggDelete = null, pendingEggTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  // Leaving the page mid-upload would drop the item; ask first.
+  window.addEventListener("beforeunload", function (ev) {
+    if (!saving) return;
+    ev.preventDefault();
+    ev.returnValue = "Still saving - leave anyway?";
+    return ev.returnValue;
+  });
+  function makeId() { return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8); }
+  function money(c) { c = Math.round(c); return (c < 0 ? "-" : "") + "$" + (Math.abs(c) / 100).toFixed(2); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function formatDate(s) {
+    try { var p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+    catch (e) { return s; }
+  }
+  function formatIso(iso) {
+    try { return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+    catch (e) { return iso; }
+  }
+  function inRange(s, r) { if (r === "all") return true; return !!s && String(s).slice(0, 7) === todayStr().slice(0, 7); }
+  function inRangeIso(iso, r) {
+    if (r === "all") return true;
+    var n = new Date(), d = new Date(iso);
+    return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth();
+  }
+  function isSold(it) { return it.sellCents !== null && it.sellCents !== undefined; }
+  function parseCents(v) { var n = parseFloat(v); return isFinite(n) ? Math.round(n * 100) : NaN; }
+
+  function setStatus(msg, bad) {
+    var el = $("statusLine");
+    el.hidden = false;
+    el.textContent = msg || "";
+    el.className = "status" + (bad ? " bad" : "");
+    if (statusTimer) clearTimeout(statusTimer);
+    if (msg && !bad) statusTimer = setTimeout(function () { el.textContent = ""; }, 3000);
+  }
+
+  /* ---------- API ---------- */
+  function api(method, path, body, ctype) {
+    var h = { "X-Key": pass };
+    if (ctype) h["Content-Type"] = ctype;
+    return fetch(API + path, { method: method, headers: h, body: body }).then(function (r) {
+      if (r.status === 401) { var e = new Error("auth"); e.auth = true; throw e; }
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json().catch(function () { return {}; });
+    });
+  }
+  function imgUrl(kind, it) {
+    return API + "/" + kind + "/" + encodeURIComponent(it.id) + "?k=" + encodeURIComponent(pass) + "&v=" + encodeURIComponent(it.updated || "");
+  }
+  function json(o) { return JSON.stringify(o); }
+
+  /* ---------- storage / merge ---------- */
+  // Recent writes/deletes survive a reload, so a just-saved entry never blinks out while the server list catches up (~60s).
+  var K_RECENT = "bethMoney.recent.v1";
+  function saveRecent() { try { localStorage.setItem(K_RECENT, json({ f: recent, e: recentEggs })); } catch (e) {} }
+  function cacheItems() { try { localStorage.setItem(K_ITEMS, json(items)); } catch (e) {} saveRecent(); }
+  function cacheEggs() { try { localStorage.setItem(K_EGGS, json(eggs)); localStorage.setItem(K_SETTINGS, json(settings)); } catch (e) {} saveRecent(); }
+  function loadCache() {
+    try {
+      var r = JSON.parse(localStorage.getItem(K_RECENT) || "{}");
+      if (r && r.f && typeof r.f === "object") recent = r.f;
+      if (r && r.e && typeof r.e === "object") recentEggs = r.e;
+    } catch (e) {}
+    try { var a = JSON.parse(localStorage.getItem(K_ITEMS) || "[]"); if (Array.isArray(a)) items = a; } catch (e) {}
+    try { var b = JSON.parse(localStorage.getItem(K_EGGS) || "[]"); if (Array.isArray(b)) eggs = b; } catch (e) {}
+    try { var s = JSON.parse(localStorage.getItem(K_SETTINGS) || "{}"); if (s && typeof s === "object") settings = s; } catch (e) {}
+  }
+  function mergeList(list, rec) {
+    var now = Date.now(), map = {}, out = [], id;
+    list.forEach(function (it) { map[it.id] = it; });
+    for (id in rec) {
+      if (!rec.hasOwnProperty(id)) continue;
+      var r = rec[id];
+      if (now - r.t > RECENT_MS) { delete rec[id]; continue; }
+      if (r.item === null) { delete map[id]; }
+      else if (!map[id] || String(map[id].updated || "") < String(r.item.updated || "")) { map[id] = r.item; }
+    }
+    for (id in map) { if (map.hasOwnProperty(id)) out.push(map[id]); }
+    return out;
+  }
+  function eggPrice() {
+    if (priceOverride && Date.now() - priceOverride.t < RECENT_MS) return priceOverride.v;
+    var p = settings && settings.eggPriceCents;
+    return (typeof p === "number" && isFinite(p) && p > 0) ? Math.round(p) : 500;
+  }
+
+  function refreshItems() {
+    if (fetchingItems || !pass || saving) return Promise.resolve();
+    fetchingItems = true;
+    return api("GET", "/items").then(function (d) {
+      fetchingItems = false;
+      items = mergeList((d && d.items) || [], recent);
+      cacheItems(); render();
+    }).catch(function (e) {
+      fetchingItems = false;
+      if (e && e.auth) { showAuth("Passcode not accepted."); return; }
+      setStatus("Offline - showing saved list", true);
+    });
+  }
+  function refreshEggs() {
+    if (fetchingEggs || !pass) return Promise.resolve();
+    fetchingEggs = true;
+    return api("GET", "/eggs").then(function (d) {
+      fetchingEggs = false;
+      eggs = mergeList((d && d.entries) || [], recentEggs);
+      settings = (d && d.settings) || {};
+      cacheEggs(); render();
+      return maybeImport();
+    }).catch(function (e) {
+      fetchingEggs = false;
+      if (e && e.auth) { showAuth("Passcode not accepted."); return; }
+      setStatus("Offline - showing saved list", true);
+    });
+  }
+  function refreshAll() { refreshItems(); refreshEggs(); }
+
+  /* ---------- one-time egg import ---------- */
+  function readOldEggs() {
+    try {
+      var raw = localStorage.getItem(K_OLD_EGGS);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object" || !Array.isArray(o.history) || !o.history.length) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function maybeImport() {
+    if (importing || !pass) return Promise.resolve();
+    var flag = "";
+    try { flag = localStorage.getItem(K_IMPORTED) || ""; } catch (e) {}
+    if (flag) return Promise.resolve();
+    if (settings && settings.eggsImported) return Promise.resolve();
+    var old = readOldEggs();
+    if (!old) return Promise.resolve();
+    var rows = [];
+    old.history.forEach(function (r, i) {
+      if (!r || (r.type !== "sale" && r.type !== "expense")) return;
+      var cents = Math.round(Number(r.cents));
+      if (!isFinite(cents) || cents < 0) return;
+      var d = new Date(r.date);
+      var iso = isFinite(d.getTime()) ? d.toISOString() : new Date().toISOString();
+      var id = (typeof r.id === "string" && ID_RE.test(r.id)) ? r.id : ("old-" + i + "-" + d.getTime().toString(36));
+      if (!ID_RE.test(id)) id = "old-" + i + "-" + Date.now().toString(36);
+      rows.push({ id: id, body: { type: r.type, cents: cents, qty: 1, note: typeof r.note === "string" ? r.note : "", date: iso } });
+    });
+    importing = true;
+    var chain = Promise.resolve(), n = 0;
+    rows.forEach(function (row) {
+      chain = chain.then(function () {
+        return api("PUT", "/eggs/" + encodeURIComponent(row.id), json(row.body), "application/json").then(function (res) {
+          var e = (res && res.entry) || row.body;
+          e.id = row.id; if (!e.updated) e.updated = new Date().toISOString();
+          recentEggs[row.id] = { t: Date.now(), item: e };
+          n++;
+        });
+      });
+    });
+    return chain.then(function () {
+      var st = { eggsImported: new Date().toISOString() };
+      var p = Math.round(Number(old.price));
+      if (isFinite(p) && p > 0) st.eggPriceCents = p;
+      return api("PUT", "/settings", json(st), "application/json").then(function (res) {
+        settings = (res && res.settings) || st;
+        try { localStorage.setItem(K_IMPORTED, "1"); } catch (e) {}
+        importing = false;
+        var note = $("importNote");
+        note.textContent = "Brought over " + n + " egg " + (n === 1 ? "entry" : "entries") + " from your old egg page.";
+        note.hidden = false;
+        fetchingEggs = false;
+        return refreshEggs();
+      });
+    }).catch(function (e) {
+      importing = false;
+      if (e && e.auth) { showAuth("Passcode not accepted."); return; }
+      setStatus("Couldn't bring over old egg entries yet - will retry", true);
+    });
+  }
+
+  /* ---------- auth ---------- */
+  function showAuth(msg) {
+    try { localStorage.removeItem(K_PASS); } catch (e) {}
+    pass = "";
+    $("statusLine").hidden = true;
+    var er = $("authError");
+    er.hidden = !msg; er.textContent = msg || "";
+    route();
+  }
+  function tryPass(p) {
+    pass = p;
+    var btn = $("passBtn"); btn.disabled = true;
+    return api("GET", "/items").then(function (d) {
+      btn.disabled = false;
+      try { localStorage.setItem(K_PASS, p); } catch (e) {}
+      items = mergeList((d && d.items) || [], recent); cacheItems();
+      route(); render();
+      refreshEggs();
+    }).catch(function (e) {
+      btn.disabled = false; pass = "";
+      route();
+      var er = $("authError"); er.hidden = false;
+      er.textContent = e && e.auth ? "Wrong passcode." : "Couldn't connect - check connection.";
+    });
+  }
+
+  /* ---------- routing ---------- */
+  function currentView() {
+    var h = location.hash || "";
+    if (h === "#/flips") return "flips";
+    if (h === "#/eggs") return "eggs";
+    return "home";
+  }
+  function route() {
+    var v = currentView();
+    if (v !== "flips" && !$("overlay").hidden) closeSheet(true);
+    var authed = !!pass;
+    $("authCard").hidden = authed;
+    $("viewHome").hidden = !(authed && v === "home");
+    $("viewFlips").hidden = !(authed && v === "flips");
+    $("viewEggs").hidden = !(authed && v === "eggs");
+    $("backBtn").hidden = !(authed && v !== "home");
+    $("wrap").setAttribute("data-view", v);
+    $("pageTitle").textContent = !authed || v === "home" ? "Beth's Money" : (v === "flips" ? "Buy & Sell" : "Egg Money");
+    if (authed) { $("statusLine").hidden = false; window.scrollTo(0, 0); }
+  }
+  function go(h) { if (location.hash === h) route(); else location.hash = h; }
+
+  /* ---------- totals ---------- */
+  function flipTotals(r) {
+    var spent = 0, sold = 0, profit = 0, hand = 0, handCents = 0;
+    items.forEach(function (it) {
+      if (inRange(it.boughtOn, r)) spent += it.buyCents || 0;
+      if (isSold(it)) {
+        if (inRange(it.soldOn, r)) { sold += it.sellCents; profit += it.sellCents - (it.buyCents || 0); }
+      } else { hand++; handCents += it.buyCents || 0; }
+    });
+    return { spent: spent, sold: sold, profit: profit, hand: hand, handCents: handCents };
+  }
+  function eggList(r) { return eggs.filter(function (e) { return inRangeIso(e.date, r); }); }
+  function eggTotals(list) {
+    var dozens = 0, income = 0, expense = 0;
+    list.forEach(function (e) {
+      if (e.type === "sale") { dozens += (e.qty > 0 ? e.qty : 1); income += e.cents; }
+      else { expense += e.cents; }
+    });
+    return { dozens: dozens, income: income, expense: expense, net: income - expense };
+  }
+  function eggsNewest(list) { return list.slice().sort(function (a, b) { return new Date(b.date) - new Date(a.date); }); }
+  function sortKey(it) { return (it.boughtOn || "") + "|" + (it.updated || ""); }
+  function visibleItems() {
+    return items.filter(function (it) {
+      if (filter === "sale") return !isSold(it);
+      if (filter === "sold") return isSold(it);
+      return true;
+    }).sort(function (a, b) { var x = sortKey(a), y = sortKey(b); return x < y ? 1 : x > y ? -1 : 0; });
+  }
+  function handText(t) { return t.hand + (t.hand === 1 ? " item" : " items") + " · " + money(t.handCents) + " in"; }
+
+  function buildFlipsSummary() {
+    var t = flipTotals(fRange);
+    var L = [];
+    L.push("Beth's Flips summary - " + (fRange === "all" ? "All time" : "This month"));
+    L.push("Spent: " + money(t.spent));
+    L.push("Sold: " + money(t.sold));
+    L.push("Profit: " + money(t.profit));
+    L.push("On hand: " + handText(t));
+    L.push("");
+    L.push("Items sold:");
+    var sold = items.filter(function (it) { return isSold(it) && inRange(it.soldOn, fRange); })
+      .sort(function (a, b) { return (a.soldOn || "") < (b.soldOn || "") ? 1 : -1; });
+    if (!sold.length) L.push("None yet.");
+    sold.forEach(function (it) {
+      L.push(formatDate(it.soldOn) + "  " + (it.name || "Item") + "  bought " + money(it.buyCents || 0) +
+        ", sold " + money(it.sellCents) + ", profit " + money(it.sellCents - (it.buyCents || 0)));
+    });
+    return L.join("\n");
+  }
+  function buildEggSummary() {
+    var list = eggsNewest(eggList(eRange)), t = eggTotals(list);
+    var L = [];
+    L.push("Egg Money summary - " + (eRange === "all" ? "All time" : "This month"));
+    L.push("Dozens sold: " + t.dozens);
+    L.push("Egg income: " + money(t.income));
+    L.push("Expenses: " + money(t.expense));
+    L.push("Net: " + money(t.net));
+    L.push("");
+    L.push("History:");
+    if (!list.length) L.push("No entries yet.");
+    list.forEach(function (r) {
+      var d = formatIso(r.date);
+      if (r.type === "sale") L.push(d + "  Sale  +" + money(r.cents));
+      else L.push(d + "  Expense  -" + money(r.cents) + (r.note ? "  (" + r.note + ")" : ""));
+    });
+    return L.join("\n");
+  }
+
+  /* ---------- render ---------- */
+  function setActive(sel, attr, val) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (b) {
+      b.classList.toggle("active", b.getAttribute(attr) === val);
+    });
+  }
+  function render() {
+    renderHome(); renderFlips(); renderEggs();
+  }
+  function renderHome() {
+    var ft = flipTotals("month"), forSale = 0;
+    items.forEach(function (it) { if (!isSold(it)) forSale++; });
+    $("tileFlipsSub").textContent = money(ft.profit) + " profit this month · " + forSale + " for sale";
+    var et = eggTotals(eggList("month"));
+    $("tileEggsSub").textContent = money(et.net) + " net this month · " + et.dozens + (et.dozens === 1 ? " dozen" : " dozens") + " sold";
+  }
+  function renderFlips() {
+    var t = flipTotals(fRange);
+    $("statSpent").textContent = money(t.spent);
+    $("statSold").textContent = money(t.sold);
+    var pe = $("statProfit"); pe.textContent = money(t.profit);
+    pe.style.color = t.profit < 0 ? "var(--expense)" : "var(--income)";
+    $("statHand").textContent = handText(t);
+    setActive("#fRange button", "data-range", fRange);
+    setActive("#filterToggle button", "data-filter", filter);
+
+    var listEl = $("itemList");
+    listEl.textContent = "";
+    var vis = visibleItems();
+    if (!vis.length) {
+      var em = document.createElement("div");
+      em.className = "empty-state";
+      em.style.gridColumn = "1 / -1";
+      em.textContent = items.length ? "Nothing here." : "No items yet. Tap Add item to log your first flip.";
+      listEl.appendChild(em);
+    }
+    vis.forEach(function (it) {
+      var row = document.createElement("button");
+      row.type = "button"; row.className = "item";
+      var th = document.createElement("div"); th.className = "thumb";
+      if (it.photo) {
+        var im = document.createElement("img");
+        im.loading = "lazy"; im.alt = ""; im.src = imgUrl("thumb", it);
+        th.appendChild(im);
+      } else { th.textContent = "No photo"; th.style.fontSize = "11px"; }
+      var main = document.createElement("div"); main.className = "it-main";
+      var nm = document.createElement("div"); nm.className = "it-name"; nm.textContent = it.name || "Untitled item";
+      var ln = document.createElement("div"); ln.className = "it-line";
+      ln.textContent = "Paid " + money(it.buyCents || 0) + " · " + formatDate(it.boughtOn);
+      main.appendChild(nm); main.appendChild(ln);
+      if (isSold(it)) {
+        var l2 = document.createElement("div"); l2.className = "it-line";
+        l2.appendChild(document.createTextNode("Sold " + money(it.sellCents) + " · "));
+        var p = it.sellCents - (it.buyCents || 0);
+        var ps = document.createElement("span");
+        ps.className = "profit " + (p < 0 ? "amount-expense" : "amount-income");
+        ps.textContent = (p < 0 ? "" : "+") + money(p);
+        l2.appendChild(ps); main.appendChild(l2);
+      } else {
+        var chip = document.createElement("span"); chip.className = "chip"; chip.textContent = "For sale";
+        main.appendChild(chip);
+      }
+      row.appendChild(th); row.appendChild(main);
+      row.addEventListener("click", function () { openSheet(it.id); });
+      listEl.appendChild(row);
+    });
+    $("fEmailLink").setAttribute("href", "mailto:?subject=" + encodeURIComponent("Beth's Flips summary") +
+      "&body=" + encodeURIComponent(buildFlipsSummary()));
+  }
+  function renderEggs() {
+    var t = eggTotals(eggList(eRange));
+    $("statDozens").textContent = String(t.dozens);
+    $("statIncome").textContent = money(t.income);
+    $("statExpenses").textContent = money(t.expense);
+    var ne = $("statNet"); ne.textContent = money(t.net);
+    ne.style.color = t.net < 0 ? "var(--expense)" : "var(--income)";
+    setActive("#eRange button", "data-range", eRange);
+    var pin = $("priceInput");
+    if (document.activeElement !== pin) pin.value = (eggPrice() / 100).toFixed(2);
+
+    var listEl = $("historyList");
+    listEl.textContent = "";
+    var list = eggsNewest(eggList(eRange));
+    if (!list.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "No sales yet. Tap Sold 1 dozen when you make your first sale.";
+      listEl.appendChild(empty);
+    }
+    list.forEach(function (r) {
+      var row = document.createElement("div"); row.className = "history-row";
+      var main = document.createElement("div"); main.className = "hr-main";
+      var top = document.createElement("div"); top.className = "hr-top";
+      var dateEl = document.createElement("span"); dateEl.className = "hr-date"; dateEl.textContent = formatIso(r.date);
+      var typeEl = document.createElement("span"); typeEl.className = "hr-type"; typeEl.textContent = r.type === "sale" ? "Sale" : "Expense";
+      top.appendChild(dateEl); top.appendChild(typeEl); main.appendChild(top);
+      if (r.type === "expense" && r.note) {
+        var noteEl = document.createElement("div"); noteEl.className = "hr-note"; noteEl.textContent = r.note;
+        main.appendChild(noteEl);
+      }
+      var amt = document.createElement("div");
+      amt.className = "hr-amount " + (r.type === "sale" ? "amount-income" : "amount-expense");
+      amt.textContent = (r.type === "sale" ? "+" : "-") + money(r.cents);
+      var del = document.createElement("button"); del.type = "button"; del.className = "hr-delete";
+      var conf = pendingEggDelete === r.id;
+      del.textContent = conf ? "Tap again" : "Delete";
+      if (conf) del.classList.add("confirming");
+      del.addEventListener("click", function () { eggDeleteTap(r.id); });
+      row.appendChild(main); row.appendChild(amt); row.appendChild(del);
+      listEl.appendChild(row);
+    });
+    $("eEmailLink").setAttribute("href", "mailto:?subject=" + encodeURIComponent("Egg Money summary") +
+      "&body=" + encodeURIComponent(buildEggSummary()));
+  }
+
+  /* ---------- flips sheet ---------- */
+  function findItem(id) { for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i]; return null; }
+  function setPreview(url) {
+    var img = $("photoPrev"), box = $("photoBox");
+    if (url) { img.src = url; img.hidden = false; box.classList.add("has"); $("photoHint").textContent = "Tap to change photo"; }
+    else { img.removeAttribute("src"); img.hidden = true; box.classList.remove("has"); $("photoHint").textContent = "Tap to add a photo"; }
+  }
+  function clearPending() {
+    if (pendingPrevUrl) { try { URL.revokeObjectURL(pendingPrevUrl); } catch (e) {} }
+    pendingPrevUrl = null; pendingFile = null; $("photoInput").value = "";
+  }
+  function updateSoldOnVisibility() {
+    var has = $("fSell").value.trim() !== "";
+    $("soldOnField").hidden = !has;
+    if (has && !$("fSoldOn").value) $("fSoldOn").value = todayStr();
+  }
+  function sheetErr(msg) { var e = $("sheetError"); e.hidden = !msg; e.textContent = msg || ""; }
+  function disarmDelete() {
+    deleteArmed = false; if (deleteTimer) clearTimeout(deleteTimer);
+    var b = $("deleteBtn"); b.textContent = "Delete"; b.classList.remove("confirming");
+  }
+  function openSheet(id) {
+    editingId = id || null; clearPending(); sheetErr(""); disarmDelete();
+    var it = id ? findItem(id) : null;
+    $("sheetTitle").textContent = it ? "Edit item" : "Add item";
+    $("fName").value = it ? (it.name || "") : "";
+    $("fBuy").value = it ? ((it.buyCents || 0) / 100).toFixed(2) : "";
+    $("fBoughtOn").value = it && it.boughtOn ? it.boughtOn : todayStr();
+    $("fSell").value = it && isSold(it) ? (it.sellCents / 100).toFixed(2) : "";
+    $("fSoldOn").value = it && it.soldOn ? it.soldOn : "";
+    $("fNote").value = it ? (it.note || "") : "";
+    setPreview(it && it.photo ? imgUrl("photo", it) : null);
+    $("sheetExtra").hidden = !it;
+    $("markSoldBtn").hidden = !!(it && isSold(it));
+    updateSoldOnVisibility();
+    $("sheetSave").disabled = false; $("sheetSave").textContent = "Save";
+    $("overlay").hidden = false; $("overlay").scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet(force) {
+    if (saving && force !== true) return;
+    $("overlay").hidden = true; document.body.style.overflow = "";
+    clearPending(); disarmDelete(); editingId = null;
+  }
+
+  /* ---------- images ---------- */
+  function viaImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("img")); };
+      img.src = url;
+    });
+  }
+  function loadBitmap(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, { imageOrientation: "from-image" }).catch(function () { return viaImage(file); });
+    }
+    return viaImage(file);
+  }
+  function toJpeg(src, maxEdge, q) {
+    var w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+    var s = Math.min(1, maxEdge / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * s)), ch = Math.max(1, Math.round(h * s));
+    var c = document.createElement("canvas"); c.width = cw; c.height = ch;
+    var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cw, ch); g.drawImage(src, 0, 0, cw, ch);
+    return new Promise(function (resolve, reject) {
+      c.toBlob(function (b) { if (b) resolve(b); else reject(new Error("blob")); }, "image/jpeg", q);
+    });
+  }
+
+  /* ---------- flips save / delete ---------- */
+  function remember(id, item) { recent[id] = { t: Date.now(), item: item }; }
+
+  function saveSheet() {
+    if (saving) return;
+    var name = $("fName").value.trim();
+    var existing = editingId ? findItem(editingId) : null;
+    var hasPhoto = !!pendingFile || !!(existing && existing.photo);
+    if (!name && !hasPhoto) { sheetErr("Add a name or a photo."); return; }
+    var buy = parseCents($("fBuy").value);
+    if (!isFinite(buy) || buy < 0) { sheetErr("Enter the purchase price (0 or more)."); return; }
+    var sellRaw = $("fSell").value.trim(), sell = null, soldOn = null;
+    if (sellRaw !== "") {
+      sell = parseCents(sellRaw);
+      if (!isFinite(sell) || sell < 0) { sheetErr("Sale price must be 0 or more."); return; }
+      soldOn = $("fSoldOn").value || todayStr();
+    }
+    var boughtOn = $("fBoughtOn").value || todayStr();
+    sheetErr("");
+    var id = editingId || makeId();
+    var data = { name: name, note: $("fNote").value.trim(), buyCents: buy, sellCents: sell,
+      boughtOn: boughtOn, soldOn: soldOn, photo: hasPhoto };
+    var file = pendingFile;
+
+    saving = true; $("sheetSave").disabled = true; $("sheetSave").textContent = "Saving…";
+    setStatus("Saving…");
+
+    var chain = Promise.resolve();
+    if (file) {
+      chain = loadBitmap(file).then(function (bmp) {
+        return Promise.all([toJpeg(bmp, 1280, 0.82), toJpeg(bmp, 320, 0.75)]);
+      }).then(function (bl) {
+        return api("PUT", "/photo/" + encodeURIComponent(id), bl[0], "image/jpeg").then(function () {
+          return api("PUT", "/thumb/" + encodeURIComponent(id), bl[1], "image/jpeg");
+        });
+      });
+    }
+    chain.then(function () {
+      return api("PUT", "/items/" + encodeURIComponent(id), json(data), "application/json");
+    }).then(function (res) {
+      var saved = (res && res.item) || data;
+      saved.id = id;
+      if (!saved.updated) saved.updated = new Date().toISOString();
+      remember(id, saved);
+      var replaced = false;
+      for (var i = 0; i < items.length; i++) if (items[i].id === id) { items[i] = saved; replaced = true; }
+      if (!replaced) items.push(saved);
+      cacheItems();
+      saving = false; closeSheet(); render(); setStatus("Saved");
+    }).catch(function (e) {
+      saving = false; $("sheetSave").disabled = false; $("sheetSave").textContent = "Save";
+      if (e && e.auth) { closeSheet(); showAuth("Passcode not accepted."); return; }
+      sheetErr("Couldn't save — check connection.");
+      setStatus("Couldn't save — check connection", true);
+    });
+  }
+
+  function doDelete() {
+    if (!editingId) return;
+    if (!deleteArmed) {
+      deleteArmed = true;
+      var b = $("deleteBtn"); b.textContent = "Tap again to delete"; b.classList.add("confirming");
+      deleteTimer = setTimeout(disarmDelete, 4000);
+      return;
+    }
+    var id = editingId;
+    disarmDelete();
+    api("DELETE", "/items/" + encodeURIComponent(id)).then(function () {
+      remember(id, null);
+      items = items.filter(function (it) { return it.id !== id; });
+      cacheItems(); closeSheet(); render(); setStatus("Saved");
+    }).catch(function (e) {
+      if (e && e.auth) { closeSheet(); showAuth("Passcode not accepted."); return; }
+      sheetErr("Couldn't delete — check connection.");
+      setStatus("Couldn't save — check connection", true);
+    });
+  }
+
+  /* ---------- eggs actions ---------- */
+  function putEgg(id, body) {
+    // optimistic: show right away, roll back on failure
+    var entry = { id: id, type: body.type, cents: body.cents, qty: body.qty, note: body.note, date: body.date,
+      updated: new Date().toISOString() };
+    eggs.push(entry);
+    recentEggs[id] = { t: Date.now(), item: entry };
+    cacheEggs(); render();
+    return api("PUT", "/eggs/" + encodeURIComponent(id), json(body), "application/json").then(function (res) {
+      var saved = (res && res.entry) || entry;
+      saved.id = id; if (!saved.updated) saved.updated = entry.updated;
+      for (var i = 0; i < eggs.length; i++) if (eggs[i].id === id) eggs[i] = saved;
+      recentEggs[id] = { t: Date.now(), item: saved };
+      cacheEggs(); render(); setStatus("Saved");
+      return true;
+    }).catch(function (e) {
+      eggs = eggs.filter(function (x) { return x.id !== id; });
+      delete recentEggs[id];
+      cacheEggs(); render();
+      if (e && e.auth) { showAuth("Passcode not accepted."); return false; }
+      setStatus("Couldn't save — check connection", true);
+      return false;
+    });
+  }
+  function eggDeleteTap(id) {
+    if (pendingEggDelete === id) {
+      pendingEggDelete = null;
+      if (pendingEggTimer) clearTimeout(pendingEggTimer);
+      var gone = null;
+      for (var i = 0; i < eggs.length; i++) if (eggs[i].id === id) gone = eggs[i];
+      eggs = eggs.filter(function (x) { return x.id !== id; });
+      recentEggs[id] = { t: Date.now(), item: null };
+      cacheEggs(); render();
+      api("DELETE", "/eggs/" + encodeURIComponent(id)).then(function () { setStatus("Saved"); }).catch(function (e) {
+        delete recentEggs[id];
+        if (gone) { eggs.push(gone); cacheEggs(); render(); }
+        if (e && e.auth) { showAuth("Passcode not accepted."); return; }
+        setStatus("Couldn't delete — check connection", true);
+      });
+      return;
+    }
+    pendingEggDelete = id;
+    if (pendingEggTimer) clearTimeout(pendingEggTimer);
+    pendingEggTimer = setTimeout(function () { pendingEggDelete = null; renderEggs(); }, 4000);
+    renderEggs();
+  }
+  function setPrice() {
+    var input = $("priceInput");
+    var v = parseFloat(input.value);
+    if (!isFinite(v) || v <= 0) { input.value = (eggPrice() / 100).toFixed(2); return; }
+    var c = Math.round(v * 100);
+    priceOverride = { t: Date.now(), v: c };
+    input.value = (c / 100).toFixed(2);
+    api("PUT", "/settings", json({ eggPriceCents: c }), "application/json").then(function (res) {
+      settings = (res && res.settings) || settings;
+      settings.eggPriceCents = c;
+      cacheEggs(); setStatus("Saved");
+    }).catch(function (e) {
+      priceOverride = null;
+      if (e && e.auth) { showAuth("Passcode not accepted."); return; }
+      setStatus("Couldn't save price — check connection", true);
+      input.value = (eggPrice() / 100).toFixed(2);
+    });
+  }
+
+  /* ---------- copy ---------- */
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta); return true;
+    } catch (e) { return false; }
+  }
+  function wireCopy(btnId, getText) {
+    $(btnId).addEventListener("click", function () {
+      var btn = this, text = getText();
+      var ok = function () {
+        btn.textContent = "Copied"; btn.classList.add("copied");
+        setTimeout(function () { btn.textContent = "Copy summary"; btn.classList.remove("copied"); }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok).catch(function () { if (fallbackCopy(text)) ok(); });
+      } else if (fallbackCopy(text)) ok();
+    });
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    try { $("todayLabel").textContent = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }); } catch (e) {}
+
+    $("backBtn").addEventListener("click", function () { go("#/"); });
+    $("tileFlips").addEventListener("click", function () { go("#/flips"); });
+    $("tileEggs").addEventListener("click", function () { go("#/eggs"); });
+    window.addEventListener("hashchange", route);
+
+    $("fRange").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-range]"); if (!b) return;
+      fRange = b.getAttribute("data-range"); render();
+    });
+    $("eRange").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-range]"); if (!b) return;
+      eRange = b.getAttribute("data-range"); render();
+    });
+    $("filterToggle").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-filter]"); if (!b) return;
+      filter = b.getAttribute("data-filter"); render();
+    });
+    $("addBtn").addEventListener("click", function () { openSheet(null); });
+    $("sheetCancel").addEventListener("click", function () { closeSheet(); });
+    $("sheetSave").addEventListener("click", saveSheet);
+    $("deleteBtn").addEventListener("click", doDelete);
+    $("fSell").addEventListener("input", updateSoldOnVisibility);
+    $("markSoldBtn").addEventListener("click", function () {
+      var s = $("fSell"); s.focus();
+      if (s.scrollIntoView) s.scrollIntoView({ block: "center" });
+    });
+    $("photoInput").addEventListener("change", function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      if (pendingPrevUrl) { try { URL.revokeObjectURL(pendingPrevUrl); } catch (e) {} }
+      pendingFile = f; pendingPrevUrl = URL.createObjectURL(f);
+      setPreview(pendingPrevUrl);
+    });
+    $("overlay").addEventListener("click", function (e) { if (e.target === $("overlay")) closeSheet(); });
+
+    /* eggs */
+    $("priceInput").addEventListener("change", setPrice);
+    $("soldBtn").addEventListener("click", function () {
+      var btn = this;
+      btn.classList.add("is-flashing");
+      setTimeout(function () { btn.classList.remove("is-flashing"); }, 260);
+      putEgg(makeId(), { type: "sale", cents: eggPrice(), qty: 1, note: "", date: new Date().toISOString() });
+    });
+    var sheet = $("expenseSheet"), amtIn = $("expenseAmount"), noteIn = $("expenseNote"), errEl = $("expenseError");
+    $("addExpenseBtn").addEventListener("click", function () {
+      sheet.hidden = !sheet.hidden; errEl.hidden = true;
+      if (!sheet.hidden) amtIn.focus();
+    });
+    $("expenseCancel").addEventListener("click", function () {
+      amtIn.value = ""; noteIn.value = ""; errEl.hidden = true; sheet.hidden = true;
+    });
+    $("expenseSave").addEventListener("click", function () {
+      var v = parseFloat(amtIn.value);
+      if (!isFinite(v) || v <= 0) { errEl.hidden = false; return; }
+      var body = { type: "expense", cents: Math.round(v * 100), qty: 1, note: noteIn.value.trim(), date: new Date().toISOString() };
+      amtIn.value = ""; noteIn.value = ""; errEl.hidden = true; sheet.hidden = true;
+      putEgg(makeId(), body);
+    });
+
+    wireCopy("fCopyBtn", buildFlipsSummary);
+    wireCopy("eCopyBtn", buildEggSummary);
+
+    $("passBtn").addEventListener("click", function () {
+      var v = $("passInput").value.trim(); if (v) tryPass(v);
+    });
+    $("passInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { var v = this.value.trim(); if (v) tryPass(v); }
+    });
+
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && pass) refreshAll(); });
+    window.addEventListener("focus", function () { if (pass) refreshAll(); });
+
+    var hp = "";
+    var m = /[#&]k=([^&]*)/.exec(location.hash || "");
+    if (m) {
+      try { hp = decodeURIComponent(m[1]); } catch (e) { hp = m[1]; }
+      try { history.replaceState(null, "", location.pathname + location.search + "#/"); } catch (e) {}
+    }
+    var stored = "";
+    try { stored = localStorage.getItem(K_PASS) || ""; } catch (e) {}
+    loadCache();
+    if (hp) {
+      route();
+      tryPass(hp);
+    } else if (stored) {
+      pass = stored; route(); render(); refreshAll();
+    } else {
+      showAuth("");
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
