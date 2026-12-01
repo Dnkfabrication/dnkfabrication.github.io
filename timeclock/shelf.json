@@ -1,8 +1,34 @@
 {
- "generated": "2026-11-30 16:30",
+ "generated": "2026-12-01 06:00",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 81,
+ "count": 83,
  "rows": [
+  {
+   "file": "STROUDS-SS-RECUT-BAR_1-4IN_SS-0.250_1.5x9.875_QTY1_20261130",
+   "ext": ".dxf",
+   "named": true,
+   "customer": "STROUDS",
+   "part": "SS RECUT BAR_1 4IN",
+   "material": "0.250 stainless",
+   "size": "1.5x9.875",
+   "qty": "1",
+   "mtime": 1796095992,
+   "landed": "Mon 11/30 9:33p",
+   "desc": "STROUDS – SS RECUT BAR_1 4IN – 0.250 stainless – 1.5x9.875 – qty 1 – landed Mon 11/30 9:33p"
+  },
+  {
+   "file": "STROUDS-SS-RECUT-BRACE_1-4IN_SS-0.250_9x20.5_QTY1_20261130",
+   "ext": ".dxf",
+   "named": true,
+   "customer": "STROUDS",
+   "part": "SS RECUT BRACE_1 4IN",
+   "material": "0.250 stainless",
+   "size": "9x20.5",
+   "qty": "1",
+   "mtime": 1796095992,
+   "landed": "Mon 11/30 9:33p",
+   "desc": "STROUDS – SS RECUT BRACE_1 4IN – 0.250 stainless – 9x20.5 – qty 1 – landed Mon 11/30 9:33p"
+  },
   {
    "file": "STROUDS-SS-2of2_SS-0.250_48x48_QTY1_20261130_1-4IN",
    "ext": ".lxds",
