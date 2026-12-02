@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-02 11:30",
+ "generated": "2026-12-02 12:15",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 85,
+ "count": 86,
  "rows": [
+  {
+   "file": "FOURFIVE-LIVESTOCK-SIGN_PNO-0.135_60x120_QTY3_20261202",
+   "ext": ".lxds",
+   "named": true,
+   "customer": "FOURFIVE",
+   "part": "LIVESTOCK SIGN",
+   "material": "10 ga PNO (0.135)",
+   "size": "60x120",
+   "qty": "3",
+   "mtime": 1796234774,
+   "landed": "Wed 12/2 12:06p",
+   "desc": "FOURFIVE – LIVESTOCK SIGN – 10 ga PNO (0.135) – 60x120 – qty 3 – landed Wed 12/2 12:06p"
+  },
   {
    "file": "XCIZONING-POC12-BLADE-ETCHTEST-HALF_CRC-0.0276-GALV_1.46x0.25_QTY1_20261201_ETCH",
    "ext": ".dxf",
