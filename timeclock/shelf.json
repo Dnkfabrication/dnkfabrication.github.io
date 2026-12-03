@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-03 13:45",
+ "generated": "2026-12-03 16:15",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 94,
+ "count": 95,
  "rows": [
+  {
+   "file": "TTU-PULSED-POWER-SIGN_SS-0.060_26.25x33.25_QTY1_20261203 to rotate",
+   "ext": ".dxf",
+   "named": true,
+   "customer": "TTU",
+   "part": "PULSED POWER SIGN",
+   "material": "0.060 stainless",
+   "size": "26.25x33.25",
+   "qty": "1",
+   "mtime": 1796335410,
+   "landed": "Thu 12/3 4:03p",
+   "desc": "TTU – PULSED POWER SIGN – 0.060 stainless – 26.25x33.25 – qty 1 – landed Thu 12/3 4:03p"
+  },
   {
    "file": "ready to cut scott",
    "ext": ".lxds",
