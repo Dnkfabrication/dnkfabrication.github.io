@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-03 11:45",
+ "generated": "2026-12-03 13:45",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 93,
+ "count": 94,
  "rows": [
+  {
+   "file": "ready to cut scott",
+   "ext": ".lxds",
+   "named": false,
+   "customer": "",
+   "part": "",
+   "material": "",
+   "size": "",
+   "qty": "",
+   "mtime": 1796326403,
+   "landed": "Thu 12/3 1:33p",
+   "desc": "ready to cut scott – landed Thu 12/3 1:33p"
+  },
   {
    "file": "SCOTT-EGA-BASE_HRC-0.250_10.99x3.00_QTY1_20261203",
    "ext": ".dxf",
