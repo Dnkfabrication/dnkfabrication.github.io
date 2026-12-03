@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-02 15:00",
+ "generated": "2026-12-03 11:00",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 91,
+ "count": 92,
  "rows": [
+  {
+   "file": "SCOTT-SLOT-TEST-V3_HR-0.250_3x3_QTY1_20261203",
+   "ext": ".dxf",
+   "named": false,
+   "customer": "",
+   "part": "",
+   "material": "",
+   "size": "",
+   "qty": "",
+   "mtime": 1796316709,
+   "landed": "Thu 12/3 10:51a",
+   "desc": "SCOTT-SLOT-TEST-V3_HR-0.250_3x3_QTY1_20261203 – landed Thu 12/3 10:51a"
+  },
   {
    "file": "REVLIMIT-DRIP-PAN-REAR_SS-0.060_16.5x4.7_QTY1_20261202",
    "ext": ".lxds",
