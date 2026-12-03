@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-03 11:00",
+ "generated": "2026-12-03 11:45",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 92,
+ "count": 93,
  "rows": [
+  {
+   "file": "SCOTT-EGA-BASE_HRC-0.250_10.99x3.00_QTY1_20261203",
+   "ext": ".dxf",
+   "named": true,
+   "customer": "SCOTT",
+   "part": "EGA BASE",
+   "material": "1/4\" HRC (0.250)",
+   "size": "10.99x3.00",
+   "qty": "1",
+   "mtime": 1796318864,
+   "landed": "Thu 12/3 11:27a",
+   "desc": "SCOTT – EGA BASE – 1/4\" HRC (0.250) – 10.99x3.00 – qty 1 – landed Thu 12/3 11:27a"
+  },
   {
    "file": "SCOTT-SLOT-TEST-V3_HR-0.250_3x3_QTY1_20261203",
    "ext": ".dxf",
