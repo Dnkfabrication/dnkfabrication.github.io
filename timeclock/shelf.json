@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-03 16:15",
+ "generated": "2026-12-05 14:00",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 95,
+ "count": 96,
  "rows": [
+  {
+   "file": "XCIZONING-PO4321862-12BBB-14BBB-10SRB_GALV-0.0276_60x120_QTY240_20261204",
+   "ext": ".lxds",
+   "named": true,
+   "customer": "XCIZONING",
+   "part": "PO4321862 12BBB 14BBB 10SRB",
+   "material": "24 ga GALV (0.0276)",
+   "size": "60x120",
+   "qty": "240",
+   "mtime": 1796500575,
+   "landed": "Sat 12/5 1:56p",
+   "desc": "XCIZONING – PO4321862 12BBB 14BBB 10SRB – 24 ga GALV (0.0276) – 60x120 – qty 240 – landed Sat 12/5 1:56p"
+  },
   {
    "file": "TTU-PULSED-POWER-SIGN_SS-0.060_26.25x33.25_QTY1_20261203 to rotate",
    "ext": ".dxf",
