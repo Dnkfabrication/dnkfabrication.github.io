@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-05 14:00",
+ "generated": "2026-12-07 08:45",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 96,
+ "count": 97,
  "rows": [
+  {
+   "file": "monday morning resume",
+   "ext": ".lxds",
+   "named": false,
+   "customer": "",
+   "part": "",
+   "material": "",
+   "size": "",
+   "qty": "",
+   "mtime": 1796653935,
+   "landed": "Mon 12/7 8:32a",
+   "desc": "monday morning resume – landed Mon 12/7 8:32a"
+  },
   {
    "file": "XCIZONING-PO4321862-12BBB-14BBB-10SRB_GALV-0.0276_60x120_QTY240_20261204",
    "ext": ".lxds",
