@@ -1,21 +1,8 @@
 {
- "generated": "2026-12-14 09:00",
+ "generated": "2026-12-14 13:45",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 99,
+ "count": 98,
  "rows": [
-  {
-   "file": "DYKMAN-U602_PNO-0.135_48x120_QTY1_20261213",
-   "ext": ".lxds",
-   "named": true,
-   "customer": "DYKMAN",
-   "part": "U602",
-   "material": "10 ga PNO (0.135)",
-   "size": "48x120",
-   "qty": "1",
-   "mtime": 1797259756,
-   "landed": "Mon 12/14 8:49a",
-   "desc": "DYKMAN – U602 – 10 ga PNO (0.135) – 48x120 – qty 1 – landed Mon 12/14 8:49a"
-  },
   {
    "file": "BIVENS_HRC-0.135_48.5x120.25_QTY1_20261213",
    "ext": ".lxds",
