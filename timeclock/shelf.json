@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-14 13:45",
+ "generated": "2026-12-21 15:15",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 98,
+ "count": 99,
  "rows": [
+  {
+   "file": "REVLIMIT-CSPOOL-CFLAP_HRC-0.075_38.5x48.25_QTY1_20261221",
+   "ext": ".lxds",
+   "named": true,
+   "customer": "REVLIMIT",
+   "part": "CSPOOL CFLAP",
+   "material": "14 ga HRC (0.075)",
+   "size": "38.5x48.25",
+   "qty": "1",
+   "mtime": 1797886906,
+   "landed": "Mon 12/21 3:01p",
+   "desc": "REVLIMIT – CSPOOL CFLAP – 14 ga HRC (0.075) – 38.5x48.25 – qty 1 – landed Mon 12/21 3:01p"
+  },
   {
    "file": "BIVENS_HRC-0.135_48.5x120.25_QTY1_20261213",
    "ext": ".lxds",
