@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-23 11:30",
+ "generated": "2026-12-24 12:45",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 101,
+ "count": 102,
  "rows": [
+  {
+   "file": "BIVINS-TOP-PLUGS_HRC-0.135_7x13.5_QTY1_20261223",
+   "ext": ".lxds",
+   "named": true,
+   "customer": "BIVINS",
+   "part": "TOP PLUGS",
+   "material": "10 ga HRC (0.135)",
+   "size": "7x13.5",
+   "qty": "1",
+   "mtime": 1798137135,
+   "landed": "Thu 12/24 12:32p",
+   "desc": "BIVINS – TOP PLUGS – 10 ga HRC (0.135) – 7x13.5 – qty 1 – landed Thu 12/24 12:32p"
+  },
   {
    "file": "REVLIMIT-CSPOOL-CFLAP_HRC-0.075_48.25x96_QTY1_20261221-1",
    "ext": ".lxds",
