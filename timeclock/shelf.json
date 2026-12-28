@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-24 12:45",
+ "generated": "2026-12-28 13:45",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 102,
+ "count": 103,
  "rows": [
+  {
+   "file": "BIVINS-TEST-BEND-COUPON_HRC-0.060_2.5x8.36_QTY1_20261228",
+   "ext": ".lxds",
+   "named": true,
+   "customer": "BIVINS",
+   "part": "TEST BEND COUPON",
+   "material": "16 ga HRC (0.060)",
+   "size": "2.5x8.36",
+   "qty": "1",
+   "mtime": 1798486565,
+   "landed": "Mon 12/28 1:36p",
+   "desc": "BIVINS – TEST BEND COUPON – 16 ga HRC (0.060) – 2.5x8.36 – qty 1 – landed Mon 12/28 1:36p"
+  },
   {
    "file": "BIVINS-TOP-PLUGS_HRC-0.135_7x13.5_QTY1_20261223",
    "ext": ".lxds",
