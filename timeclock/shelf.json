@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-28 13:45",
+ "generated": "2026-12-29 17:45",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 103,
+ "count": 104,
  "rows": [
+  {
+   "file": "KINGDOM-HOMES-HEX-NUT-TEST_HRC-0.250_0.90x0.78_QTY1_20261229",
+   "ext": ".dxf",
+   "named": true,
+   "customer": "KINGDOM",
+   "part": "HOMES HEX NUT TEST",
+   "material": "1/4\" HRC (0.250)",
+   "size": "0.90x0.78",
+   "qty": "1",
+   "mtime": 1798587270,
+   "landed": "Tue 12/29 5:34p",
+   "desc": "KINGDOM – HOMES HEX NUT TEST – 1/4\" HRC (0.250) – 0.90x0.78 – qty 1 – landed Tue 12/29 5:34p"
+  },
   {
    "file": "BIVINS-TEST-BEND-COUPON_HRC-0.060_2.5x8.36_QTY1_20261228",
    "ext": ".lxds",
