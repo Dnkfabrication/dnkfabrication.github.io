@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-29 17:45",
+ "generated": "2026-12-30 11:45",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 104,
+ "count": 105,
  "rows": [
+  {
+   "file": "BIVINS-DT-D-BASE-DISC_HRC-0.375_26x26_QTY2_20261230_ETCH",
+   "ext": ".dxf",
+   "named": true,
+   "customer": "BIVINS",
+   "part": "DT D BASE DISC",
+   "material": "3/8\" HRC (0.375)",
+   "size": "26x26",
+   "qty": "2",
+   "mtime": 1798651905,
+   "landed": "Wed 12/30 11:31a",
+   "desc": "BIVINS – DT D BASE DISC – 3/8\" HRC (0.375) – 26x26 – qty 2 – landed Wed 12/30 11:31a"
+  },
   {
    "file": "KINGDOM-HOMES-HEX-NUT-TEST_HRC-0.250_0.90x0.78_QTY1_20261229",
    "ext": ".dxf",
