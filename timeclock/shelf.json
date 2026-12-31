@@ -1,8 +1,21 @@
 {
- "generated": "2026-12-30 11:45",
+ "generated": "2026-12-31 11:15",
  "shelf": "C:\\Users\\mridy\\Desktop\\DnK custom gcodes\\READY TO CUT",
- "count": 105,
+ "count": 106,
  "rows": [
+  {
+   "file": "BJLEWIS-BUFFALOS_HRC-0.135_48.83x60_QTY1_20261230",
+   "ext": ".lxds",
+   "named": true,
+   "customer": "BJLEWIS",
+   "part": "BUFFALOS",
+   "material": "10 ga HRC (0.135)",
+   "size": "48.83x60",
+   "qty": "1",
+   "mtime": 1798737196,
+   "landed": "Thu 12/31 11:13a",
+   "desc": "BJLEWIS – BUFFALOS – 10 ga HRC (0.135) – 48.83x60 – qty 1 – landed Thu 12/31 11:13a"
+  },
   {
    "file": "BIVINS-DT-D-BASE-DISC_HRC-0.375_26x26_QTY2_20261230_ETCH",
    "ext": ".dxf",
